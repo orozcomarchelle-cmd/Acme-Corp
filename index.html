@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acme Corp · Remote Careers (US & Canada) | Sales, CS & Payroll</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #f9fafc; color: #1e293b; line-height: 1.5; padding: 2rem 1.5rem; padding-bottom: 6rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    
+    /* header */
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem; }
+    .logo-area { display: flex; align-items: center; gap: 0.75rem; }
+    .logo-icon { background: #1e40af; color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.6rem; box-shadow: 0 8px 18px -6px rgba(30, 64, 175, 0.3); }
+    .logo-text h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; color: #0f172a; }
+    .logo-text p { font-size: 0.85rem; color: #64748b; font-weight: 500; }
+    .badge { background: #e0e7ff; color: #1e40af; padding: 0.5rem 1.2rem; border-radius: 40px; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.3px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #c7d2fe; }
+    .badge::before { content: "●"; font-size: 0.7rem; color: #1e40af; }
+
+    /* hero */
+    .hero { background: linear-gradient(135deg, #ffffff 0%, #f1f5ff 100%); border-radius: 28px; padding: 2.5rem 2.5rem 2rem 2.5rem; margin-bottom: 2.5rem; border: 1px solid #e9eef3; box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.06); }
+    .hero h2 { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.02em; color: #0b1e3a; margin-bottom: 0.75rem; max-width: 700px; }
+    .hero p { font-size: 1.1rem; color: #334155; max-width: 650px; margin-bottom: 1.5rem; font-weight: 400; }
+    .stats { display: flex; gap: 2.5rem; flex-wrap: wrap; border-top: 1px solid #dbe4ee; padding-top: 1.8rem; margin-top: 0.5rem; }
+    .stat-item { display: flex; flex-direction: column; }
+    .stat-number { font-size: 1.8rem; font-weight: 700; color: #1e40af; letter-spacing: -0.02em; line-height: 1.2; }
+    .stat-label { font-size: 0.9rem; color: #64748b; font-weight: 500; }
+
+    /* filter / search bar */
+    .filter-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+    .filter-bar h3 { font-size: 1.5rem; font-weight: 700; color: #0f172a; letter-spacing: -0.02em; }
+    .search-wrapper { position: relative; min-width: 280px; }
+    .search-wrapper input { width: 100%; padding: 0.8rem 1.2rem 0.8rem 2.7rem; border-radius: 60px; border: 1px solid #d1d9e6; background: white; font-size: 0.95rem; font-family: 'Inter', sans-serif; transition: all 0.2s ease; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02); }
+    .search-wrapper input:focus { outline: none; border-color: #1e40af; box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.1); }
+    .search-wrapper::before { content: "🔍"; position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1rem; opacity: 0.6; pointer-events: none; }
+
+    /* job grid */
+    .jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.8rem; margin-bottom: 3.5rem; }
+    .job-card { background: white; border-radius: 24px; padding: 1.8rem 1.8rem 1.8rem 1.8rem; border: 1px solid #e9eef3; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.04); transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s; display: flex; flex-direction: column; cursor: pointer; }
+    .job-card:hover { transform: translateY(-3px); box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.08); border-color: #cdd9f0; }
+    .job-card.selected { border: 2px solid #1e40af; box-shadow: 0 20px 30px -12px rgba(30, 64, 175, 0.15); background: #fafcff; }
+    .job-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
+    .job-title { font-size: 1.3rem; font-weight: 700; color: #0f172a; letter-spacing: -0.01em; line-height: 1.3; max-width: 75%; }
+    .job-dept { background: #eef2ff; color: #1e40af; font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.9rem; border-radius: 30px; text-transform: uppercase; letter-spacing: 0.3px; border: 1px solid #dbe4ff; white-space: nowrap; }
+    .job-meta { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; margin: 0.75rem 0 1.2rem 0; color: #475569; font-size: 0.9rem; font-weight: 500; }
+    .job-meta span { display: flex; align-items: center; gap: 5px; }
+    .job-desc { color: #334155; font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.6; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .apply-btn { background: #1e40af; color: white; border: none; padding: 0.85rem 1.5rem; border-radius: 40px; font-weight: 600; font-size: 0.95rem; font-family: 'Inter', sans-serif; letter-spacing: 0.2px; cursor: pointer; transition: background 0.15s ease, transform 0.1s; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #1e40af; margin-top: 0.2rem; }
+    .apply-btn:hover { background: #1e3a8a; border-color: #1e3a8a; }
+    .apply-btn:active { transform: scale(0.98); }
+
+    /* modal (application form) */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1.5rem; }
+    .modal-overlay.active { display: flex; }
+    .modal { background: white; border-radius: 32px; max-width: 640px; width: 100%; padding: 2rem 2rem 2rem 2rem; box-shadow: 0 40px 60px -20px rgba(0, 0, 0, 0.3); animation: modalFade 0.2s ease-out; max-height: 90vh; overflow-y: auto; position: relative; }
+    @keyframes modalFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+    .modal-header h3 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; color: #0f172a; }
+    .modal-close { background: none; border: none; font-size: 1.8rem; line-height: 1; cursor: pointer; color: #94a3b8; padding: 0 4px; transition: color 0.1s; border-radius: 8px; }
+    .modal-close:hover { color: #1e293b; }
+    .modal-job-context { background: #f1f5f9; padding: 1rem 1.2rem; border-radius: 16px; margin-bottom: 1.8rem; font-weight: 500; color: #1e293b; display: flex; align-items: center; gap: 10px; border-left: 5px solid #1e40af; font-size: 0.98rem; }
+    .form-group { margin-bottom: 1.3rem; }
+    .form-group label { display: block; font-weight: 600; font-size: 0.9rem; color: #1e293b; margin-bottom: 0.4rem; letter-spacing: 0.2px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 0.85rem 1rem; border-radius: 16px; border: 1px solid #d1d9e6; font-family: 'Inter', sans-serif; font-size: 0.95rem; background: white; transition: border 0.15s, box-shadow 0.15s; }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #1e40af; box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.1); }
+    .form-group textarea { min-height: 100px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .submit-btn { background: #1e40af; color: white; border: none; padding: 0.9rem 1.8rem; border-radius: 60px; font-weight: 600; font-size: 1rem; font-family: 'Inter', sans-serif; width: 100%; cursor: pointer; transition: background 0.15s; margin-top: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .submit-btn:hover { background: #1e3a8a; }
+    .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+    .success-message { background: #dcfce7; color: #166534; padding: 0.9rem 1.2rem; border-radius: 20px; font-weight: 500; margin-top: 1rem; display: none; text-align: center; border: 1px solid #bbf7d0; }
+    .success-message.show { display: block; }
+    .no-results { grid-column: 1 / -1; text-align: center; padding: 4rem 1rem; background: white; border-radius: 28px; color: #64748b; font-weight: 500; border: 1px dashed #cbd5e1; }
+
+    /* footer */
+    .footer { text-align: center; color: #64748b; font-size: 0.9rem; border-top: 1px solid #e2e8f0; padding-top: 2rem; margin-top: 1rem; }
+
+    /* NATIVE FALLBACK CHAT WIDGET */
+    .chat-widget-btn { position: fixed; bottom: 24px; right: 24px; background: #1e40af; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 10px 25px rgba(30, 64, 175, 0.4); cursor: pointer; z-index: 9999; border: none; transition: transform 0.2s; }
+    .chat-widget-btn:hover { transform: scale(1.05); background: #1e3a8a; }
+    
+    .native-chat-box { position: fixed; bottom: 100px; right: 24px; width: 320px; background: white; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.15); border: 1px solid #e2e8f0; z-index: 9998; display: none; flex-direction: column; overflow: hidden; }
+    .native-chat-box.active { display: flex; }
+    .native-chat-header { background: #1e40af; color: white; padding: 1rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    .native-chat-body { padding: 1rem; }
+    .native-chat-body input, .native-chat-body textarea { width: 100%; padding: 0.6rem; margin-bottom: 0.8rem; border: 1px solid #d1d9e6; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 0.9rem; }
+    .native-chat-body button { width: 100%; background: #1e40af; color: white; border: none; padding: 0.6rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 700px) {
+      body { padding: 1.5rem 1rem; padding-bottom: 6rem; }
+      .hero { padding: 1.8rem; }
+      .hero h2 { font-size: 1.8rem; }
+      .jobs-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .modal { padding: 1.5rem; }
+      .modal-header h3 { font-size: 1.4rem; }
+      .native-chat-box { width: calc(100% - 48px); right: 24px; bottom: 90px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo-area">
+        <div class="logo-icon">A</div>
+        <div class="logo-text">
+          <h1>Acme Corp</h1>
+          <p>remote careers · US &amp; Canada</p>
+        </div>
+      </div>
+      <div class="badge">100% remote · 5 open roles (US/CA)</div>
+    </header>
+
+    <section class="hero">
+      <h2>Grow your career.<br>Work from anywhere.</h2>
+      <p>Acme Corp is a fully remote team hiring across the United States and Canada. We’re looking for driven Sales Representatives, Customer Success Leads, Payroll Specialists, and more. Join us and make an impact from day one.</p>
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-number">150+</span>
+          <span class="stat-label">team members</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">12</span>
+          <span class="stat-label">countries</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">4.8★</span>
+          <span class="stat-label">employee rating</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <h3>Remote positions (US &amp; Canada)</h3>
+      <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="Search roles, teams, or timezones…" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="jobs-grid" id="jobsGrid"></div>
+
+    <footer class="footer">
+      <p>Acme Corp is an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all employees.</p>
+      <p style="margin-top: 0.6rem;">© 2025 Acme Corp — Made with ⚡ for talented humans.</p>
+    </footer>
+  </div>
+
+  <div class="modal-overlay" id="applicationModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Apply now</h3>
+        <button class="modal-close" id="closeModalBtn">&times;</button>
+      </div>
+      <div class="modal-job-context" id="modalJobTitle"></div>
+      
+      <form id="applicationForm" action="https://formspree.io/f/mzerqalq" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">Full name *</label>
+            <input type="text" id="fullName" name="fullName" required placeholder="Jane Doe">
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required placeholder="jane@example.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 555 123 4567">
+          </div>
+          <div class="form-group">
+            <label for="linkedin">LinkedIn / portfolio</label>
+            <input type="text" id="linkedin" name="linkedin" placeholder="linkedin.com/in/jane">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="coverLetter">Why are you a great fit? *</label>
+          <textarea id="coverLetter" name="coverLetter" required placeholder="Tell us a bit about yourself…"></textarea>
+        </div>
+        <input type="hidden" id="appliedJobId" name="appliedJobId" value="">
+        <input type="hidden" id="appliedJobTitle" name="appliedJobTitle" value="">
+        <button type="submit" class="submit-btn" id="submitApplicationBtn">Submit application →</button>
+        <div class="success-message" id="formSuccessMessage">
+          ✅ Application sent! We’ll be in touch soon.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NATIVE FALLBACK CHAT -->
+  <button class="chat-widget-btn" id="chatToggleBtn">💬</button>
+  <div class="native-chat-box" id="nativeChatBox">
+    <div class="native-chat-header">
+      <span>Questions? Chat with us!</span>
+      <span id="closeChatBtn" style="cursor:pointer;">&times;</span>
+    </div>
+    <div class="native-chat-body">
+      <form id="nativeChatForm" action="https://formspree.io/f/mzerqalq" method="POST">
+        <input type="text" name="chatName" placeholder="Your Name" required>
+        <input type="email" name="chatEmail" placeholder="Your Email" required>
+        <textarea name="chatMessage" rows="3" placeholder="How can we help?" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <div id="nativeChatSuccess" style="display:none; color:green; font-weight:600; text-align:center; margin-top:10px;">Message sent!</div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const jobs = [
+        { id: 1, title: "Sales Representative", dept: "Sales", location: "Remote (US)", type: "Full‑time", description: "Drive new business by identifying and closing opportunities. Manage the full sales cycle, build relationships, and exceed revenue targets. 2+ years of B2B sales experience preferred." },
+        { id: 2, title: "Customer Success Lead", dept: "Customer Success", location: "Remote (Canada)", type: "Full‑time", description: "Lead a team of CS specialists to ensure client retention and satisfaction. Develop playbooks, monitor health scores, and act as an escalation point. Experience in SaaS customer success is a plus." },
+        { id: 3, title: "Payroll Specialist", dept: "Finance & Payroll", location: "Remote (US/Canada)", type: "Full‑time", description: "Process multi-state/provincial payroll accurately and on time. Ensure compliance with tax regulations, handle garnishments, and support audits. CPP or FPC certification is a bonus." },
+        { id: 4, title: "Inside Sales Representative", dept: "Sales", location: "Remote (Canada)", type: "Full‑time", description: "Generate qualified leads and set appointments for the field sales team. Conduct outbound calls, emails, and follow-ups. Excellent communication skills and a hunter mentality required." },
+        { id: 5, title: "Payroll Manager", dept: "Finance & Payroll", location: "Remote (US)", type: "Full‑time", description: "Oversee the payroll function for a distributed workforce. Lead a small team, manage vendor relationships, and ensure compliance across multiple states. 5+ years of payroll management experience." }
+      ];
+
+      const jobsGrid = document.getElementById('jobsGrid');
+      const searchInput = document.getElementById('searchInput');
+      const modalOverlay = document.getElementById('applicationModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalJobTitle = document.getElementById('modalJobTitle');
+      const applicationForm = document.getElementById('applicationForm');
+      const formSuccessMessage = document.getElementById('formSuccessMessage');
+      const submitBtn = document.getElementById('submitApplicationBtn');
+      const appliedJobIdInput = document.getElementById('appliedJobId');
+      const appliedJobTitleInput = document.getElementById('appliedJobTitle');
+
+      let currentSelectedJobId = null;
+
+      function renderJobs(filterText = '') {
+        const searchTerm = filterText.trim().toLowerCase();
+        const filtered = jobs.filter(job => {
+          if (!searchTerm) return true;
+          return (job.title.toLowerCase().includes(searchTerm) || job.dept.toLowerCase().includes(searchTerm) || job.location.toLowerCase().includes(searchTerm));
+        });
+
+        if (filtered.length === 0) {
+          jobsGrid.innerHTML = `<div class="no-results">🔎 No remote positions match “${filterText}”. Try a different keyword.</div>`;
+          return;
+        }
+
+        jobsGrid.innerHTML = filtered.map(job => `
+          <div class="job-card" data-job-id="${job.id}" data-job-title="${job.title}">
+            <div class="job-header">
+              <div class="job-title">${job.title}</div>
+              <div class="job-dept">${job.dept}</div>
+            </div>
+            <div class="job-meta">
+              <span>📍 ${job.location}</span>
+              <span>⏳ ${job.type}</span>
+            </div>
+            <div class="job-desc">${job.description}</div>
+            <button class="apply-btn" data-job-id="${job.id}" data-job-title="${job.title}">Apply now →</button>
+          </div>
+        `).join('');
+      }
+
+      renderJobs('');
+
+      searchInput.addEventListener('input', (e) => {
+        renderJobs(e.target.value);
+      });
+
+      jobsGrid.addEventListener('click', (e) => {
+        const jobCard = e.target.closest('.job-card');
+        if (!jobCard) return;
+        openModalForJob(jobCard.dataset.jobId, jobCard.dataset.jobTitle);
+        e.stopPropagation();
+      });
+
+      function openModalForJob(jobId, jobTitle) {
+        currentSelectedJobId = jobId;
+        modalJobTitle.innerHTML = `📄 <strong>${jobTitle}</strong> — please fill out your details`;
+        appliedJobIdInput.value = jobId;
+        appliedJobTitleInput.value = jobTitle;
+
+        applicationForm.reset();
+        setTimeout(() => {
+          appliedJobIdInput.value = jobId;
+          appliedJobTitleInput.value = jobTitle;
+        }, 0);
+
+        formSuccessMessage.classList.remove('show');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit application →';
+
+        document.querySelectorAll('.job-card').forEach(card => card.classList.remove('selected'));
+        const selectedCard = document.querySelector(`.job-card[data-job-id="${jobId}"]`);
+        if (selectedCard) selectedCard.classList.add('selected');
+
+        modalOverlay.classList.add('active');
+        setTimeout(() => document.getElementById('fullName')?.focus(), 100);
+      }
+
+      function closeModal() {
+        modalOverlay.classList.remove('active');
+        document.querySelectorAll('.job-card').forEach(card => card.classList.remove('selected'));
+        currentSelectedJobId = null;
+      }
+
+      closeModalBtn.addEventListener('click', closeModal);
+      modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalOverlay.classList.contains('active')) closeModal();
+      });
+
+      applicationForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fullName = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const coverLetter = document.getElementById('coverLetter').value.trim();
+
+        if (!fullName || !email || !coverLetter) {
+          alert('Please fill in all required fields (name, email, and cover letter).');
+          return;
+        }
+        if (!email.includes('@')) {
+          alert('Please enter a valid email address.');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+
+        const formData = new FormData(applicationForm);
+
+        fetch(applicationForm.action, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        })
+        .then(response => {
+          if (response.ok) {
+            formSuccessMessage.classList.add('show');
+            submitBtn.textContent = 'Application sent ✓';
+            submitBtn.disabled = true;
+            setTimeout(() => {
+              closeModal();
+              applicationForm.reset();
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Submit application →';
+              formSuccessMessage.classList.remove('show');
+            }, 2500);
+          } else {
+            response.json().then(data => {
+              if (data.errors) alert('Form error: ' + data.errors.map(err => err.message).join(', '));
+              else alert('Something went wrong. Please try again.');
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Submit application →';
+            });
+          }
+        })
+        .catch(error => {
+          alert('Network error. Please check your connection and try again.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit application →';
+        });
+      });
+
+      // Native Chat Logic
+      const chatToggleBtn = document.getElementById('chatToggleBtn');
+      const nativeChatBox = document.getElementById('nativeChatBox');
+      const closeChatBtn = document.getElementById('closeChatBtn');
+
+      chatToggleBtn.addEventListener('click', () => {
+        // If Tawk.to is loaded, try to open it
+        if (window.Tawk_API && typeof window.Tawk_API.maximize === 'function') {
+          window.Tawk_API.maximize();
+        } else {
+          // Otherwise, show our beautiful native fallback
+          nativeChatBox.classList.toggle('active');
+        }
+      });
+
+      closeChatBtn.addEventListener('click', () => {
+        nativeChatBox.classList.remove('active');
+      });
+
+      // Native Chat Form Submission (AJAX to Formspree)
+      const nativeChatForm = document.getElementById('nativeChatForm');
+      const nativeChatSuccess = document.getElementById('nativeChatSuccess');
+
+      nativeChatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = nativeChatForm.querySelector('button');
+        btn.textContent = 'Sending...';
+
+        fetch(nativeChatForm.action, {
+          method: 'POST',
+          body: new FormData(nativeChatForm),
+          headers: { 'Accept': 'application/json' }
+        }).then(response => {
+          if (response.ok) {
+            nativeChatForm.reset();
+            btn.style.display = 'none';
+            nativeChatSuccess.style.display = 'block';
+            setTimeout(() => {
+              nativeChatBox.classList.remove('active');
+              btn.style.display = 'block';
+              btn.textContent = 'Send Message';
+              nativeChatSuccess.style.display = 'none';
+            }, 2500);
+          } else {
+            alert('Message failed. Please try again.');
+            btn.textContent = 'Send Message';
+          }
+        }).catch(() => {
+          alert('Network error. Please try again.');
+          btn.textContent = 'Send Message';
+        });
+      });
+
+    })();
+  </script>
+
+  <!--Start of Tawk.to Script (Attempts to load in background)-->
+  <script type="text/javascript">
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6b0b3861f586bb3cfe74817b/default';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+  })();
+  </script>
+  <!--End of Tawk.to Script-->
+</body>
+</html>
